@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GeoFind</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="pano"></div>
+
+<div id="hud">
+  <button class="chip" id="back" type="button">Back to start</button>
+  <button class="chip" id="skip" type="button">Change location</button>
+</div>
+
+<div id="timer" hidden>0:00</div>
+
+<button id="compass" type="button" aria-label="Compass: click to face north">
+  <svg viewBox="-50 -50 100 100" aria-hidden="true">
+    <g id="rose" font-family="system-ui,sans-serif" font-size="13" font-weight="700" text-anchor="middle" dominant-baseline="central">
+      <circle r="46" fill="#f7f7f7" fill-opacity=".94" stroke="#111111" stroke-width="2"/>
+      <path d="M0,-24 L6,0 L-6,0Z" fill="#d62828"/>
+      <path d="M0,24 L6,0 L-6,0Z" fill="#111111"/>
+      <text x="0" y="-35" fill="#d62828">N</text>
+      <text x="35" y="1" fill="#111111">E</text>
+      <text x="0" y="36" fill="#111111">S</text>
+      <text x="-35" y="1" fill="#111111">W</text>
+    </g>
+    <circle r="3" fill="#111111"/>
+  </svg>
+</button>
+
+<div id="guessBox">
+  <button id="toggle" type="button" aria-label="Enlarge or shrink the map">⤢</button>
+  <div id="map"></div>
+  <button id="confirm" type="button" disabled>Click the map to place your guess</button>
+</div>
+
+<div id="result" hidden>
+  <div id="resText"><strong></strong><span></span></div>
+  <div class="actions">
+    <button id="homeBtn" type="button">Home</button>
+    <button id="next" type="button">Next round</button>
+  </div>
+</div>
+
+<div id="home">
+  <div class="home-card">
+    <h1>GeoFind</h1>
+    <div id="homeSolo">
+    <fieldset>
+      <legend>Time limit per round</legend>
+      <div class="time-row">
+        <label>Minutes
+          <select id="minutes">
+            <option value="0">0</option><option value="1">1</option><option value="2">2</option><option value="3">3</option>
+          </select>
+        </label>
+        <label>Seconds
+          <select id="seconds">
+            <option value="0">00</option><option value="10">10</option><option value="20">20</option>
+            <option value="30">30</option><option value="40">40</option><option value="50">50</option>
+          </select>
+        </label>
+      </div>
+      <p id="timeHint"></p>
+    </fieldset>
+    <button id="start" type="button" disabled>Loading Google Maps…</button>
+    </div>
+
+    <section id="homeMp">
+      <h2>Play with others on your network</h2>
+      <div id="mpActions">
+        <label class="field">Your name <input id="mpName" maxlength="20" placeholder="Player" autocomplete="off"></label>
+        <button id="mpCreate" type="button" disabled>Create room</button>
+        <button id="mpBtn" type="button" disabled>Join a room</button>
+      </div>
+      <div id="homeRoom" hidden>
+        <p id="mpInfo"></p>
+        <div class="time-row" id="roomSettings">
+          <label>Rounds <select id="mpRounds"></select></label>
+          <label>Minutes <select id="mpMinutes"></select></label>
+          <label>Seconds <select id="mpSeconds"></select></label>
+        </div>
+        <p id="mpSettingsHint"></p>
+        <ul id="mpPlayers" class="list"></ul>
+        <button id="mpStart" class="primary" type="button">Start game</button>
+        <p id="mpWait">Waiting for the host to start…</p>
+        <button id="mpClose" class="link" type="button">Close room</button>
+        <button id="mpLeaveRoom" class="link" type="button">Leave room</button>
+      </div>
+    </section>
+  </div>
+</div>
+
+<div id="mp" hidden>
+  <div class="home-card">
+    <h1>Join a room</h1>
+    <p id="mpAs"></p>
+    <ul id="mpRooms" class="list"></ul>
+    <button id="mpBack" class="link" type="button">Back</button>
+  </div>
+</div>
+
+<div id="mpResult" hidden>
+  <h2 id="mpResTitle"></h2>
+  <ol id="mpBoard"></ol>
+  <button id="mpNext" type="button">Next round</button>
+  <p id="mpResWait">Waiting for the host…</p>
+</div>
+
+<div id="msg" hidden></div>
+
+<div id="setup" hidden>
+  <div>
+    <h1>Google API key missing</h1>
+    <p>Copy <code>config.example.js</code> to <code>config.js</code> and put your key in <code>GOOGLE_MAPS_API_KEY</code>.</p>
+    <p>Create the key in the Google Cloud Console: enable <code>Maps JavaScript API</code> on the project and turn on billing. Then reload the page.</p>
+  </div>
+</div>
+
+<script src="config.js"></script>
+<script src="js/regions.js"></script>
+<script src="js/geo.js"></script>
+<script src="js/app.js"></script>
+<script src="js/multiplayer.js"></script>
+</body>
+</html>
