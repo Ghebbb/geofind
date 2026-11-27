@@ -155,26 +155,12 @@ Check that Node.js is installed with `node --version` (it should print 16 or hig
 
 ### 1. Add your API key
 
-Create a file named `config.js` in the project folder (next to `index.html`) containing your key. You can copy `config.example.js` and edit it by hand:
+Edit `config.js` in the project folder and paste your API key:
 
 ```js
 window.APP_CONFIG = {
   GOOGLE_MAPS_API_KEY: "AIzaSy...your-key..."
 };
-```
-
-Or create it from the terminal, which asks for the key:
-
-```sh
-# macOS and Linux
-printf 'Paste your Google Maps API key: '; read KEY
-printf 'window.APP_CONFIG = { GOOGLE_MAPS_API_KEY: "%s" };\n' "$KEY" > config.js
-```
-
-```powershell
-# Windows (PowerShell)
-$key = Read-Host "Paste your Google Maps API key"
-Set-Content -Path config.js -Value ('window.APP_CONFIG = { GOOGLE_MAPS_API_KEY: "' + $key + '" };')
 ```
 
 ### 2. Start the server
